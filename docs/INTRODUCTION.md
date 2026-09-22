@@ -2,6 +2,19 @@
 
 **Series note:** This is **Paper 2 of 3** in the PD multimodal subtyping series. **It builds directly on Paper 1** (`pd-multimodal-subtype-discovery`), which provides the validated multimodal subtypes and cross-cohort assignment models used here for longitudinal progression prediction.
 
+## Concept figure
+
+The pipeline in one picture — Paper 1's subtypes and harmonized longitudinal data feed trajectory and survival models, which are compared subtype-aware vs. subtype-agnostic, validated across cohorts, and converted into a trial-enrichment simulation (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+
+```mermaid
+flowchart LR
+    A["Paper 1 subtypes +<br/>harmonized longitudinal data"] --> T["Trajectory models<br/>per-patient slopes"]
+    A --> S["Survival models<br/>time to milestones"]
+    T & S --> C{"Subtype-aware vs<br/>subtype-agnostic"}
+    C --> V["Cross-cohort<br/>validation"]
+    V --> E["Trial enrichment simulation<br/>fewer participants needed"]
+```
+
 ## Background
 
 Parkinson's disease (PD) is clinically and biologically heterogeneous, and this heterogeneity is nowhere more consequential than in prognosis and trial design. Patients diagnosed with the same cardinal motor syndrome vary enormously in how quickly they accrue disability: some retain near-normal function for years, while others reach falls, hallucinations, and dementia within a few years [1]. The disease is defined pathologically by nigrostriatal dopamine-neuron loss and alpha-synuclein aggregation, and distinct patterns of alpha-synuclein spread are thought to underlie distinct disease courses — but at enrollment, clinicians currently have no validated tool to predict an individual's trajectory [1].
