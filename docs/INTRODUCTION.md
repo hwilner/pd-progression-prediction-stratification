@@ -6,14 +6,9 @@
 
 The pipeline in one picture — Paper 1's subtypes and harmonized longitudinal data feed trajectory and survival models, which are compared subtype-aware vs. subtype-agnostic, validated across cohorts, and converted into a trial-enrichment simulation (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
 
-```mermaid
-flowchart LR
-    A["Paper 1 subtypes +<br/>harmonized longitudinal data"] --> T["Trajectory models<br/>per-patient slopes"]
-    A --> S["Survival models<br/>time to milestones"]
-    T & S --> C{"Subtype-aware vs<br/>subtype-agnostic"}
-    C --> V["Cross-cohort<br/>validation"]
-    V --> E["Trial enrichment simulation<br/>fewer participants needed"]
-```
+![Concept figure: baseline patient features feed a progression model that separates patients into slow and fast decline trajectories](figures/01-concept-schematic.png)
+
+*Figure 1: Baseline patient features feed a progression model that separates patients into slow and fast decline trajectories. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 
