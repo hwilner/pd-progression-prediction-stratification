@@ -4,8 +4,8 @@
 
 ## Done
 
-- Repository scaffolding: `src/` (longitudinal and survival-model utilities), `tests/` (synthetic tests runnable via `python -m pytest -q`), `docs/INTRODUCTION.md`, this methods document.
-- Open issue backlog defining the intended work packages (see [Intended](#intended)).
+- Repository documentation scaffolding: `docs/INTRODUCTION.md`, `docs/EXTENDED_INTRODUCTION.md`, this methods document, generated concept figures, and an open issue backlog defining the intended work packages (see [Intended](#intended)).
+- **Planned code scaffolding:** `src/` (longitudinal and survival-model utilities) and `tests/` (synthetic tests runnable via `python -m pytest -q`) are **not committed yet**. They are implementation deliverables of the modeling issues, beginning with #12; treat the pytest command as an acceptance command for future code, not as a claim about the current tree.
 - **Inherited from Paper 1:** harmonized multi-cohort pipeline, SuStaIn-style EM subtyping with consensus clustering, cross-cohort subtype assignment models (nearest-centroid; ARI and signature-correlation validation metrics), and Terra staging scripts. Paper 1's end-to-end semi-synthetic validation recovered 2 planted subtypes with transfer ARI 0.95/1.0, which validates the machinery this repo will consume.
 - **Not done:** no real AMP-PD analysis. Real data access is **blocked on the Tier 2 DUA**; all design decisions below are pre-registered here *before* data arrival.
 
