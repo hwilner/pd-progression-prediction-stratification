@@ -91,3 +91,33 @@
 | Real-data analysis | Deferred (needs environment/data) | Blocked by Paper 1 subtype release and AMP-PD Tier 2 access via issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4). |
 
 *Table 7. Repository-standard validation record for the 2026-11-07 maintenance run. This table records completed documentation work and explicitly marks unavailable code/data checks as deferred rather than implying they passed.*
+
+## Software verification record — 2026-12-01
+
+This section records what was **executed** against the committed tree on 2026-12-01. It is a record about this repository's own software, not about Parkinson's disease, and it **establishes no scientific result**. Tables 1–6 above are unchanged and remain `TBD`; the figure register above is unchanged and remains `Planned`; Table 7 is the earlier dated record for the 2026-11-07 maintenance run and is left exactly as it was.
+
+| Run | Environment | Command | Outcome |
+|---|---|---|---|
+| 1 | CPython 3.11.2, Linux | `python tools/check_docs_consistency.py` | 7 checks pass: links, numbering, references, figure, code-claim, worked-examples, issue-map |
+| 2 | CPython 3.11.2, Linux | `python tools/render_concept_figure.py --check` | PASS — the tracked figure is byte-identical to a fresh rendering |
+| 3 | CPython 3.11.2, Linux | `python tools/check_guards.py` | PASS — 11 of 11 mutations applied, and every one caught by the check it targets |
+| 4 | Fresh clone of the branch at `cbcbc6d`, CPython 3.11.2, Linux | `python tools/check_docs_consistency.py --skip issue-map` | 6 checks pass; the clone showed no working-tree modification after the run |
+| 5 | Fresh clone of the branch at `cbcbc6d`, CPython 3.11.2, Linux | `python tools/render_concept_figure.py --check` | PASS |
+| 6 | Fresh clone of the branch at `cbcbc6d`, CPython 3.11.2, Linux | `python tools/check_guards.py` | PASS — 11 of 11 mutations applied and caught |
+
+The concept figure was additionally rendered and inspected visually; that inspection is a human check of the layout and cannot fail automatically, so it is reported here and is not part of the automated runs above.
+
+### What changed in this run
+
+- The concept figure was a stock illustration that did not depict this paper's pipeline, and `docs/figures/concept_figure.md` claimed both that binary assets could not be committed and that its Mermaid was the source of "the same diagram". The figure is now a deterministic SVG rendered from a committed table of nodes and edges, and the false provenance statement is removed.
+- The C-index worked example counted four comparable pairs where its own survival table yields three, and the slope example never said which slope it reported. Both are corrected, and the numbers are now recomputed from the document's tables by `tools/check_docs_consistency.py`.
+- The README captioned two tables "Table 1" and "Table 2", which shadowed the pre-registered tables of the same numbers in this document. The README captions are now "Plan map" and "Results status as of 2026-11-07"; the numbered tables above are unchanged.
+
+### What this record does NOT establish
+
+- **No empirical result of any kind.** No AMP-PD data was accessed, no cohort was analysed, and no trajectory, prediction, calibration or trial-simulation number was produced.
+- **No scientific claim is verified.** The checks read this repository's own text. They cannot say whether the pre-registered protocol is the right one, whether the Paper 1 subtypes predict progression, or whether subtype-aware enrollment would reduce trial sample sizes.
+- **The issue-map check is a repository check, not a scientific one.** It confirms that the issue numbers the documents cite exist. It does not evaluate whether the work those issues describe has been done.
+- **The `code-claim` check is a ratchet, not a test of the analysis.** It fails only when `src/` or `tests/` appears while the documentation still describes the analysis code as uncommitted. It runs no model.
+- **Coverage was not measured.** The checks verify named claims; they are not a statement that every sentence in the documentation is correct.
+- **The continuous-integration run of the merge is not evidence for itself.** The workflow was added by the same work that produced this record, so its run is cited only in a separate dated row once it has concluded.
