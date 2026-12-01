@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1186.09 388" width="1186.09" height="388" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Paper 2 concept pipeline</title>
+  <desc id="figure-desc">Paper 1 subtypes and harmonized longitudinal data feed trajectory models and survival models; both are compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and converted into a trial-enrichment simulation.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 12 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1186.09" height="388" fill="#ffffff"/>
+  <text x="26" y="24" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2933">Paper 2 concept pipeline: from Paper 1 subtypes to trial design</text>
+  <path d="M 272.4 200 L 295.4 200 L 295.4 74 L 318.4 74" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 272.4 200 L 295.4 200 L 295.4 326 L 318.4 326" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 486.8 74 L 576.57 167" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 486.8 326 L 576.57 233" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 707.89 200 L 753.89 200" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 875.49 200 L 921.49 200" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="26" y="164" width="246.4" height="72" rx="8" fill="#eef2f7" stroke="#5b6b7f" stroke-width="2"/>
+  <text x="149.2" y="194.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Paper 1 subtypes +</text>
+  <text x="149.2" y="214.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">harmonized longitudinal data</text>
+  <rect x="318.4" y="38" width="168.4" height="72" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="402.6" y="68.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Trajectory models</text>
+  <text x="402.6" y="88.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">per-patient slopes</text>
+  <rect x="318.4" y="290" width="168.4" height="72" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="402.6" y="320.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Survival models</text>
+  <text x="402.6" y="340.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">time to milestones</text>
+  <polygon points="620.34,134 707.89,200 620.34,266 532.8,200" fill="#fdf3e0" stroke="#b07d2b" stroke-width="2"/>
+  <text x="620.34" y="194.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Subtype-aware vs</text>
+  <text x="620.34" y="214.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">subtype-agnostic</text>
+  <rect x="753.89" y="164" width="121.6" height="72" rx="8" fill="#eaf4ec" stroke="#3f7d52" stroke-width="2"/>
+  <text x="814.69" y="194.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Cross-cohort</text>
+  <text x="814.69" y="214.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">validation</text>
+  <rect x="921.49" y="164" width="238.6" height="72" rx="8" fill="#eaf4ec" stroke="#3f7d52" stroke-width="2"/>
+  <text x="1040.79" y="194.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Trial enrichment simulation</text>
+  <text x="1040.79" y="214.33" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">fewer participants needed</text>
+</svg>

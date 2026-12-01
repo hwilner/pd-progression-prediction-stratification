@@ -4,15 +4,22 @@
 
 **Audience note:** This page assumes **zero background in medicine, biology, or statistics**. Every technical idea — slopes, mixed models, survival analysis, prediction metrics — is first worked out on a tiny made-up example you can check with pencil and paper, then given intuition, then named. For the scientific version, see [INTRODUCTION.md](INTRODUCTION.md); citations like [1] refer to that file's verified reference list.
 
-**Concept figure.** Paper 1's subtypes and harmonized longitudinal data feed two families of models — trajectory models (per-person slopes) and survival models (time to milestones) — compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and finally converted into a trial-enrichment simulation (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+**Concept figure.** Paper 1's subtypes and harmonized longitudinal data feed two families of models — trajectory models (per-person slopes) and survival models (time to milestones) — compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and finally converted into a trial-enrichment simulation (Mermaid source and regeneration instructions: [figures/concept_figure.md](figures/concept_figure.md)):
 
 ```mermaid
 flowchart LR
-    A["Paper 1 subtypes +<br/>harmonized longitudinal data"] --> T["Trajectory models<br/>per-patient slopes"]
-    A --> S["Survival models<br/>time to milestones"]
-    T & S --> C{"Subtype-aware vs<br/>subtype-agnostic"}
-    C --> V["Cross-cohort<br/>validation"]
-    V --> E["Trial enrichment simulation<br/>fewer participants needed"]
+    A["Paper 1 subtypes +<br/>harmonized longitudinal data"]
+    T["Trajectory models<br/>per-patient slopes"]
+    S["Survival models<br/>time to milestones"]
+    C{"Subtype-aware vs<br/>subtype-agnostic"}
+    V["Cross-cohort<br/>validation"]
+    E["Trial enrichment simulation<br/>fewer participants needed"]
+    A --> T
+    A --> S
+    T --> C
+    S --> C
+    C --> V
+    V --> E
 ```
 
 ## The question patients actually ask

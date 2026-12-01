@@ -4,11 +4,11 @@
 
 ## Concept figure
 
-The pipeline in one picture — Paper 1's subtypes and harmonized longitudinal data feed trajectory and survival models, which are compared subtype-aware vs. subtype-agnostic, validated across cohorts, and converted into a trial-enrichment simulation (standalone version: [figures/concept_figure.md](figures/concept_figure.md)):
+The pipeline in one picture — Paper 1's subtypes and harmonized longitudinal data feed trajectory and survival models, which are compared subtype-aware vs. subtype-agnostic, validated across cohorts, and converted into a trial-enrichment simulation (Mermaid source and regeneration instructions: [figures/concept_figure.md](figures/concept_figure.md)):
 
-![Concept figure: baseline patient features feed a progression model that separates patients into slow and fast decline trajectories](figures/01-concept-schematic.png)
+![Concept figure: Paper 1 subtypes and harmonized longitudinal data feed trajectory and survival models, which are compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and converted into a trial-enrichment simulation](figures/01-concept-schematic.svg)
 
-*Figure 1: Baseline patient features feed a progression model that separates patients into slow and fast decline trajectories. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Concept figure: Paper 1 subtypes and harmonized longitudinal data feed trajectory and survival models, which are compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and converted into a trial-enrichment simulation. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md); regenerated from committed code by `tools/render_concept_figure.py`.)*
 
 ## Background
 
