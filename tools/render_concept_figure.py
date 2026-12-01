@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-FIGURE_PATH = REPO_ROOT / "docs" / "figures" / "01-concept-schematic.svg"
+FIGURE_RELPATH = Path("docs") / "figures" / "01-concept-schematic.svg"
 
 # The figure is the rendered form of the pipeline in ``docs/METHODS.md``:
 # Paper 1's subtypes feed trajectory and survival models, the two model
@@ -45,9 +45,9 @@ EDGES = (
 # Documents that embed the canonical Mermaid source. The figure and the
 # Mermaid must describe the same pipeline, so the check compares both against
 # the table above rather than against each other.
-MERMAID_EMBEDDERS = (
-    REPO_ROOT / "docs" / "figures" / "concept_figure.md",
-    REPO_ROOT / "docs" / "EXTENDED_INTRODUCTION.md",
+MERMAID_EMBEDDER_RELPATHS = (
+    Path("docs") / "figures" / "concept_figure.md",
+    Path("docs") / "EXTENDED_INTRODUCTION.md",
 )
 
 # The vertical order of the two branches: the trajectory branch on top and the
@@ -391,18 +391,24 @@ def _mermaid_blocks(text: str) -> list:
     return blocks
 
 
-def check() -> int:
-    """Verify the tracked figure and the embedded Mermaid sources.
+def figure_problems(root: Path = None) -> list:
+    """Return the ways in which the tracked figure and its source disagree.
+
+    Args:
+        root: The repository root to inspect. Defaults to the repository that
+            contains this script.
 
     Returns:
-        ``0`` when every tracked copy matches, ``1`` otherwise.
+        A list of human-readable problems; empty when everything matches.
     """
+    root = Path(root) if root is not None else REPO_ROOT
+    figure_path = root / FIGURE_RELPATH
     problems = []
 
-    if not FIGURE_PATH.exists():
-        problems.append(f"missing tracked figure: {FIGURE_PATH.relative_to(REPO_ROOT)}")
+    if not figure_path.exists():
+        problems.append(f"missing tracked figure: {FIGURE_RELPATH.as_posix()}")
     else:
-        tracked = FIGURE_PATH.read_bytes()
+        tracked = figure_path.read_bytes()
         rendered = render_svg().encode("utf-8")
         if tracked != rendered:
             problems.append(
@@ -411,19 +417,32 @@ def check() -> int:
             )
 
     expected = canonical_mermaid()
-    for path in MERMAID_EMBEDDERS:
-        relative = path.relative_to(REPO_ROOT)
+    for relpath in MERMAID_EMBEDDER_RELPATHS:
+        path = root / relpath
         if not path.exists():
-            problems.append(f"missing document: {relative}")
+            problems.append(f"missing document: {relpath.as_posix()}")
             continue
         blocks = _mermaid_blocks(path.read_text(encoding="utf-8"))
         matches = [block for block in blocks if block.strip() == expected.strip()]
         if len(matches) != 1:
             problems.append(
-                f"{relative}: expected the canonical pipeline Mermaid block "
-                f"exactly once, found {len(matches)} in {len(blocks)} block(s)"
+                f"{relpath.as_posix()}: expected the canonical pipeline Mermaid "
+                f"block exactly once, found {len(matches)} in {len(blocks)} block(s)"
             )
+    return problems
 
+
+def check(root: Path = None) -> int:
+    """Verify the tracked figure and the embedded Mermaid sources.
+
+    Args:
+        root: The repository root to inspect. Defaults to the repository that
+            contains this script.
+
+    Returns:
+        ``0`` when every tracked copy matches, ``1`` otherwise.
+    """
+    problems = figure_problems(root)
     if problems:
         print("FAIL: the tracked concept figure is not in sync with its source")
         for problem in problems:
@@ -457,9 +476,10 @@ def main(argv: list) -> int:
     if args.check:
         return check()
 
-    FIGURE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    FIGURE_PATH.write_text(render_svg(), encoding="utf-8")
-    print(f"wrote {FIGURE_PATH.relative_to(REPO_ROOT)}")
+    figure_path = REPO_ROOT / FIGURE_RELPATH
+    figure_path.parent.mkdir(parents=True, exist_ok=True)
+    figure_path.write_text(render_svg(), encoding="utf-8")
+    print(f"wrote {FIGURE_RELPATH.as_posix()}")
     return 0
 
 

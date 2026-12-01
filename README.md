@@ -46,7 +46,7 @@ The pre-registered analysis protocol is documented in [docs/METHODS.md](docs/MET
 | [#15](https://github.com/hwilner/pd-progression-prediction-stratification/issues/15) | Reproducibility re-run and release | Clean-environment verification and tagged release | #8 |
 | [#19](https://github.com/hwilner/pd-progression-prediction-stratification/issues/19) | Later-work handoff README | Model and benchmark-interface handoff notes | #8 |
 
-*Table 1. Atomic research-plan map for all 19 open issues. Umbrella issues are retained for tracking; executable work happens in their child issues.*
+*Plan map. Atomic research-plan map for all 19 open issues. Umbrella issues are retained for tracking; executable work happens in their child issues.*
 
 ## Results
 
@@ -61,26 +61,35 @@ No real-data progression, prediction, or trial-simulation results have been prod
 | Manuscript/release package | Not run | #2 → #8 → #13/#15/#19 |
 | Local synthetic test suite | Deferred (needs code) | #12 introduces the promised `src/` + `tests/` scaffolding |
 
-*Table 2. Current results status as of 2026-11-07. All empirical cells remain intentionally blank until their authorizing issue closes; heavy real-data compute is deferred because it requires restricted data and the downstream environment.*
+*Results status as of 2026-11-07. All empirical cells remain intentionally blank until their authorizing issue closes; heavy real-data compute is deferred because it requires restricted data and the downstream environment.*
 
 ## What is included
 
 | Path | Contents | Status |
 |---|---|---|
 | `docs/` | Introduction, extended introduction, methods, generated concept figures, and paper-style results skeleton | Present |
+| `tools/` | Repository checks and the concept-figure renderer | Present |
 | `src/` | Longitudinal and survival-model utilities | Planned; begins with #12 |
 | `tests/` | Synthetic tests | Planned; begins with #12 |
 | `reports/`, `results/`, `config/`, `manuscript/` | Analysis outputs, configurations, and manuscript | Planned; issue-gated |
 
 ## Use and validation
 
-There is no executable code or synthetic test suite in the current tree, so no cheap test suite can be run yet. When issue #12 lands the baseline-model scaffolding, the expected validation command is:
+There is no analysis code in the current tree: `src/` and `tests/` are the implementation deliverables of issue #12, so there is no synthetic test suite for model behaviour to run. What *is* executable today is the repository's own documentation tooling, which checks the claims these documents make about themselves:
+
+```bash
+python tools/check_docs_consistency.py         # links, numbering, references, figure, worked examples
+python tools/render_concept_figure.py --check  # the tracked figure matches its renderer
+python tools/check_guards.py                   # proves that each of those checks can fail
+```
+
+Continuous integration runs the first two on every push. When issue #12 lands the baseline-model scaffolding, the expected validation command for the analysis code will be:
 
 ```bash
 python -m pytest -q
 ```
 
-Until then, claims about tests or model behavior should be treated as planned work. Real-data analyses are deferred because they need AMP-PD Tier 2 access, Paper 1 subtype artifacts, and the downstream compute environment.
+Until then, claims about model behavior should be treated as planned work. Real-data analyses are deferred because they need AMP-PD Tier 2 access, Paper 1 subtype artifacts, and the downstream compute environment.
 
 ## Documentation
 
