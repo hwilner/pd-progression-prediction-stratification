@@ -104,6 +104,10 @@ This section records what was **executed** against the committed tree on 2026-12
 | 4 | Fresh clone of the branch at `cbcbc6d`, CPython 3.11.2, Linux | `python tools/check_docs_consistency.py --skip issue-map` | 6 checks pass; the clone showed no working-tree modification after the run |
 | 5 | Fresh clone of the branch at `cbcbc6d`, CPython 3.11.2, Linux | `python tools/render_concept_figure.py --check` | PASS |
 | 6 | Fresh clone of the branch at `cbcbc6d`, CPython 3.11.2, Linux | `python tools/check_guards.py` | PASS — 11 of 11 mutations applied and caught |
+| 7 | Fresh clone of `main` at `9387738` from `origin`, CPython 3.11.2, Linux | `python tools/check_docs_consistency.py` (all seven checks, including the live issue-map check) | 7 checks pass; the clone showed no working-tree modification after the run |
+| 8 | Fresh clone of `main` at `9387738` from `origin`, CPython 3.11.2, Linux | `python tools/render_concept_figure.py --check` | PASS |
+| 9 | Fresh clone of `main` at `9387738` from `origin`, CPython 3.11.2, Linux | `python tools/check_guards.py` | PASS — 11 of 11 mutations applied and caught |
+| 10 | GitHub Actions run 46594338786 on `main` at `9387738`, Ubuntu, CPython 3.10 / 3.11 / 3.12 | `python tools/check_docs_consistency.py --skip issue-map`, `python tools/render_concept_figure.py --check`, `python tools/check_guards.py`, `python tools/check_docs_consistency.py --only issue-map` | 5 jobs green: the six offline checks and the figure check pass on 3.10, 3.11 and 3.12; the mutation harness reports 11 of 11 mutations applied and caught; the issue-map check passes |
 
 The concept figure was additionally rendered and inspected visually; that inspection is a human check of the layout and cannot fail automatically, so it is reported here and is not part of the automated runs above.
 
@@ -120,4 +124,4 @@ The concept figure was additionally rendered and inspected visually; that inspec
 - **The issue-map check is a repository check, not a scientific one.** It confirms that the issue numbers the documents cite exist. It does not evaluate whether the work those issues describe has been done.
 - **The `code-claim` check is a ratchet, not a test of the analysis.** It fails only when `src/` or `tests/` appears while the documentation still describes the analysis code as uncommitted. It runs no model.
 - **Coverage was not measured.** The checks verify named claims; they are not a statement that every sentence in the documentation is correct.
-- **The continuous-integration run of the merge is not evidence for itself.** The workflow was added by the same work that produced this record, so its run is cited only in a separate dated row once it has concluded.
+- **The continuous-integration run confirms execution, not correctness.** Run 46594338786 shows that the checks run as documented on three Python versions and that every mutation is caught. It does not show that the documentation is right: the workflow was added by the same work that produced this record.
