@@ -42,7 +42,15 @@ Tiny example. Three patients, each measured once a year:
 | b | 10 | 14 | 19 | 23 |
 | c | 12 | 13 | — | 14 |
 
-Patient a climbs 2 points every year — a slope of **2.0 points/year**. Patient b climbs faster, about **4.3/year**. Patient c has a missing year 2 and wobbles — her line, fit by eye, rises about **0.7/year**. Plotting each person's "score vs. time" line and reading off its steepness gives their **slope**, the most natural summary of "how fast am I progressing."
+Throughout this page, a patient's **slope** means the *endpoint slope*: the change between their first visit and their last visit, divided by the number of years between those visits. It is the simplest quantity you can check by hand, and every slope quoted below is computed that way.
+
+| Patient | Endpoint slope (used on this page) | Least-squares slope |
+|---|---|---|
+| a | (16 − 10) ÷ 3 = 2.00 | 2.00 |
+| b | (23 − 10) ÷ 3 = 4.33 | 4.40 |
+| c | (14 − 12) ÷ 3 = 0.67 | 0.64 |
+
+Patient a climbs 2 points every year — a slope of **2.0 points/year**. Patient b climbs faster, about **4.3/year**. Patient c has a missing year 2 and wobbles — her line, fit by eye, rises about **0.7/year**. In this table the two conventions differ by less than 0.07 points a year, so nothing here turns on the choice; the least-squares column is shown because the mixed-effects model in the next section fits a least-squares-style line, and because it is the column a reader who fits a line by hand will compute. Plotting each person's "score vs. time" line and reading off its steepness gives their **slope**, the most natural summary of "how fast am I progressing."
 
 Now the complication that needs a real method: patient c has sparse, noisy data, so her personal line is shaky. Do we trust it fully? The **linear mixed-effects model** is the grown-up answer, and the idea is a compromise you already understand: imagine asking 100 people to draw their personal line. You could (a) force everyone to share one line (clearly wrong — people progress at different speeds) or (b) fit each line completely independently (fragile for people like c). Mixed-effects models do (c): **everyone gets their own line, but all lines are assumed to come from one family** — the model learns the family's average slope *and* how much individual slopes vary around it, and shaky personal lines get gently pulled toward the family average ("partial pooling": trust sparse data less, borrow strength from the crowd). The "random slopes and intercepts" in our methods are the per-person lines; the "fixed effects" are the family averages. This lets us ask the paper's first question: *do Paper 1's subtypes define different families of lines — different average slopes?*
 
@@ -57,6 +65,8 @@ flowchart LR
     S --> F[Family of lines:<br/>population mean slope<br/>+ individual deviations]
     F --> Q{Do Paper 1 subtypes<br/>have different mean slopes?}
 ```
+
+Here the four visits are 12, 17, 21 and 28, so the endpoint slope is (28 − 12) ÷ 3 = 5.3. The least-squares line through the same four visits has slope 5.2, very close to it. The mixed-effects model in the next section fits a line of that second kind, and is what you would actually use once the visits are noisy and a year is missing.
 
 ## Survival analysis: statistics for half-finished stories
 
@@ -73,7 +83,7 @@ Patients c and d are **half-finished stories**. Deleting them wastes information
 
 The workhorse is the **Cox proportional-hazards model**. Build intuition from the table: at each moment, among patients still fall-free and still in the study ("at risk"), some fall. The hazard is that momentary risk, and the Cox model estimates how each factor *multiplies* it: "subtype C patients fall at 2.1× the momentary rate of subtype A patients, at every point in time" — a **hazard ratio** of 2.1. Everyone shares one common risk clock; your features speed your personal clock up or down. That's all $`h(t) = h_0(t) \cdot \exp(X\beta)`$ says.
 
-How do we score such a model? Rank by hand: in our table, the comparable pairs are (a,b), (a,c), (a,d), (b,d) — pairs where one patient's event time is known to be earlier. (Pair (b,c) is unusable: c left before we could see who'd fall first.) If the model's risk scores put the earlier faller higher in all 4 usable pairs, its **concordance index (C-index)** is 4/4 = 1.0; random ranking scores ≈ 0.5. The C-index is literally "fraction of comparable pairs ranked correctly" — no prerequisites.
+How do we score such a model? Rank by hand. A pair of patients is **comparable** when we can tell who would have fallen first, which requires the *earlier* of the two times to belong to someone who actually fell — a censored patient is "still fine at their last contact", so if that patient left before the other one fell, the order is unknown. Working through the table: (a,b) is comparable, because a fell at 2 and b fell at 4; (a,d) is comparable, because a fell at 2 while d was still fall-free at 4; and (b,d) is comparable, because b fell in year 4 and d was censored when the study ended at the end of year 4 — the same recorded time, and the usual convention is that an event precedes censoring observed at the same time, so b is the earlier faller. The other three pairs are not comparable: in both (a,c) and (b,c) the earlier time is c's censoring at year 1, so c's status leaves the order unknown, and (c,d) compares two censored patients. So there are **3 usable pairs**. If the model's risk scores put the earlier faller higher in all 3, its **concordance index (C-index)** is 3/3 = 1.0; random ranking scores ≈ 0.5. The C-index is literally "fraction of comparable pairs ranked correctly" — no prerequisites.
 
 ```mermaid
 sequenceDiagram
