@@ -1,6 +1,6 @@
 # Introduction — PD Progression Prediction & Stratification
 
-**Series note:** This is **Paper 2 of 3** in the PD multimodal subtyping series. **It builds directly on Paper 1** (`pd-multimodal-subtype-discovery`), which provides the validated multimodal subtypes and cross-cohort assignment models used here for longitudinal progression prediction.
+**Note:** This repository builds directly on the companion repository `pd-multimodal-subtype-discovery`, which provides the validated multimodal subtypes and cross-cohort assignment models used here for longitudinal progression prediction.
 
 ## Concept figure
 
@@ -16,7 +16,7 @@ Parkinson's disease (PD) is clinically and biologically heterogeneous, and this 
 
 Progression is conventionally measured with the MDS-UPDRS [2] for motor and non-motor burden and the MoCA for cognition, with imaging (DaTscan, MRI) and CSF analytes providing objective markers of dopaminergic and molecular pathology [3,4]. Prognostic prediction at the individual level remains poor, and this failure has a direct cost: clinical trials of candidate disease-modifying therapies enroll heterogeneous progressors, so a large fraction of participants contributes little informative change on endpoints, inflating required sample sizes and masking true treatment effects. Enrichment and stratification — enrolling participants likely to progress, and adjusting for prognostic subgroups — are recognized as among the most tractable levers for improving trial efficiency [1].
 
-The subtyping literature suggests a path forward. Clinical subtypes defined by composite motor and non-motor severity — mild-motor predominant, intermediate, and diffuse malignant — differ markedly in longitudinal progression [5] and in underlying imaging and CSF biomarker profiles [6]. Disease-course subtyping methods such as SuStaIn can extract subtypes together with their within-subtype progression sequences from cross-sectional data [7]. Paper 1 of this series delivered multimodal, cross-cohort-reproducible PD subtypes discovered in AMP-PD — the integrated platform harmonizing PPMI, PDBP, BioFIND, and LCC with clinical, imaging, CSF, genomic, and transcriptomic data for thousands of participants [3,4,8]. If those subtypes capture genuine disease biology rather than statistical convenience, they should do more than cluster baseline data: they should stratify future progression, improve individual-level prediction, and enable trial enrichment. Paper 2 tests exactly that proposition.
+The subtyping literature suggests a path forward. Clinical subtypes defined by composite motor and non-motor severity — mild-motor predominant, intermediate, and diffuse malignant — differ markedly in longitudinal progression [5] and in underlying imaging and CSF biomarker profiles [6]. Disease-course subtyping methods such as SuStaIn can extract subtypes together with their within-subtype progression sequences from cross-sectional data [7]. The companion repository `pd-multimodal-subtype-discovery` delivered multimodal, cross-cohort-reproducible PD subtypes discovered in AMP-PD — the integrated platform harmonizing PPMI, PDBP, BioFIND, and LCC with clinical, imaging, CSF, genomic, and transcriptomic data for thousands of participants [3,4,8]. If those subtypes capture genuine disease biology rather than statistical convenience, they should do more than cluster baseline data: they should stratify future progression, improve individual-level prediction, and enable trial enrichment. This repository tests exactly that proposition.
 
 ## Prior work and gap
 
@@ -24,7 +24,7 @@ Prior prognostic modeling in PD has largely been subtype-agnostic: single models
 
 ## Research questions
 
-1. Do the Paper 1 multimodal subtypes differ significantly in longitudinal trajectories of MDS-UPDRS, MoCA, and milestone events?
+1. Do the upstream multimodal subtypes differ significantly in longitudinal trajectories of MDS-UPDRS, MoCA, and milestone events?
 2. Do subtype-aware prediction models (separate models per subtype, or subtype as an interaction/stratification feature) predict individual progression better than subtype-agnostic baselines?
 3. Does subtype-aware stratification generalize across AMP-PD cohorts, and how much could it reduce required trial sample sizes in a simulated enrichment design?
 
@@ -34,26 +34,26 @@ Prior prognostic modeling in PD has largely been subtype-agnostic: single models
 | --- | --- | --- | --- |
 | AMP-PD Tier 2 longitudinal — PPMI | largest subset | Longitudinal MDS-UPDRS, MoCA, MRI, DaTscan, CSF | DUA via Terra |
 | AMP-PD Tier 2 longitudinal — PDBP / BioFIND / LCC | ~1,700+ participants | Longitudinal clinical + imaging | DUA via Terra |
-| Paper 1 subtype assignments | all participants | Subtype labels, stages, assignment models | Internal (Paper 1) |
+| Companion subtype assignments | all participants | Subtype labels, stages, assignment models | Internal (`pd-multimodal-subtype-discovery`) |
 | Genomics (WGS) | most participants | Risk variants, polygenic risk scores [9] | DUA via Terra |
 
 ## Methods
 
 **Trajectory analysis.** Linear and nonlinear mixed-effects models are fit per subtype for longitudinal MDS-UPDRS (parts I–III) and MoCA, with random slopes and cohort covariates, to test whether subtypes define statistically distinct progression curves.
 
-**Subtype-aware prediction.** We train outcome models for progression endpoints — rate of MDS-UPDRS change, time to clinically meaningful milestones (e.g., cognitive impairment, falls) — in three configurations: subtype-agnostic baseline, subtype as a covariate/interaction, and per-subtype models. Gradient-boosted trees and regularized Cox models are evaluated with nested cross-validation within the discovery cohort and external validation in held-out cohorts, against the baseline only. Baseline feature sets follow Paper 1's harmonized clinical/imaging/CSF features [3,4,8].
+**Subtype-aware prediction.** We train outcome models for progression endpoints — rate of MDS-UPDRS change, time to clinically meaningful milestones (e.g., cognitive impairment, falls) — in three configurations: subtype-agnostic baseline, subtype as a covariate/interaction, and per-subtype models. Gradient-boosted trees and regularized Cox models are evaluated with nested cross-validation within the discovery cohort and external validation in held-out cohorts, against the baseline only. Baseline feature sets follow the companion repository's harmonized clinical/imaging/CSF features [3,4,8].
 
 **Trial-enrichment simulation.** Using observed subtype-specific progression rates and variances, we simulate hypothetical disease-modification trials that (i) enroll all-comers versus (ii) enrich for fast-progressing subtypes, estimating the sample size or trial duration reduction at fixed power.
 
 ## Expected contributions
 
-1. A validated, openly released subtype-aware progression prediction tool for PD — the clinical-trial stratification payoff of the series.
-2. Quantified evidence on whether multimodal subtypes (Paper 1) add prognostic value beyond standard baseline clinical and biomarker features.
+1. A validated, openly released subtype-aware progression prediction tool for PD — the clinical-trial stratification payoff of this work.
+2. Quantified evidence on whether the upstream multimodal subtypes add prognostic value beyond standard baseline clinical and biomarker features.
 3. A reproducible trial-enrichment simulation framework with open code and benchmark results.
 
 ## Scope and boundary
 
-- Prediction and stratification only; no molecular proxy development (that is Paper 3, using blood RNA-seq [10]).
+- Prediction and stratification only; no molecular proxy development (that is later work, using blood RNA-seq [10]).
 - Endpoints are restricted to standard AMP-PD clinical scales and milestone definitions; no novel digital or sensor endpoints.
 - Models are research tools for retrospective/simulated use; no prospective clinical deployment or treatment recommendations.
 

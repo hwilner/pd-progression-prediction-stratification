@@ -1,12 +1,12 @@
 # Methods — PD Progression Prediction & Stratification
 
-> **Audience:** new contributors. This document states what is done, what is intended, which analytical decisions are made versus open, and the hygiene rules every analysis must follow. **Paper 2 builds on Paper 1** (`pd-multimodal-subtype-discovery`); Paper 3 (`pd-blood-transcriptomic-proxy`) builds on Papers 1+2.
+> **Audience:** new contributors. This document states what is done, what is intended, which analytical decisions are made versus open, and the hygiene rules every analysis must follow. This repository builds on the companion repository `pd-multimodal-subtype-discovery`; later work will build on both.
 
 ## Done
 
 - Repository documentation scaffolding: `docs/INTRODUCTION.md`, `docs/EXTENDED_INTRODUCTION.md`, this methods document, generated concept figures, and an open issue backlog defining the intended work packages (see [Intended](#intended)).
 - **Planned code scaffolding:** `src/` (longitudinal and survival-model utilities) and `tests/` (synthetic tests runnable via `python -m pytest -q`) are **not committed yet**. They are implementation deliverables of the modeling issues, beginning with #12; treat the pytest command as an acceptance command for future code, not as a claim about the current tree.
-- **Inherited from Paper 1:** harmonized multi-cohort pipeline, SuStaIn-style EM subtyping with consensus clustering, cross-cohort subtype assignment models (nearest-centroid; ARI and signature-correlation validation metrics), and Terra staging scripts. Paper 1's end-to-end semi-synthetic validation recovered 2 planted subtypes with transfer ARI 0.95/1.0, which validates the machinery this repo will consume.
+- **Inherited from `pd-multimodal-subtype-discovery`:** harmonized multi-cohort pipeline, SuStaIn-style EM subtyping with consensus clustering, cross-cohort subtype assignment models (nearest-centroid; ARI and signature-correlation validation metrics), and Terra staging scripts. Its end-to-end semi-synthetic validation recovered 2 planted subtypes with transfer ARI 0.95/1.0, which validates the machinery this repo will consume.
 - **Not done:** no real AMP-PD analysis. Real data access is **blocked on the Tier 2 DUA**; all design decisions below are pre-registered here *before* data arrival.
 
 ## Intended
@@ -21,7 +21,7 @@ Each work package maps to an open issue:
 | 4 | Import subtypes and assemble longitudinal endpoints | Versioned endpoint table: slopes, milestone events (falls, cognitive impairment), censoring indicators. |
 | 5 | Results writeup and model release | Paper + openly released prediction tool with calibration report. |
 
-**Dependency:** issues 1–3 and 5 are all gated on issue 4, which is gated on the AMP-PD Tier 2 DUA and on final Paper 1 subtype assignments.
+**Dependency:** issues 1–3 and 5 are all gated on issue 4, which is gated on the AMP-PD Tier 2 DUA and on the final subtype assignments from `pd-multimodal-subtype-discovery`.
 
 ## Planned decisions and rationale
 
@@ -75,7 +75,7 @@ flowchart TB
 
 ## Hygiene rules (non-negotiable)
 
-- **Cohort-held-out validation is the gold standard.** The primary claim of Paper 2 is cross-cohort generalization: models are tuned only on the discovery cohort(s) and evaluated once on a cohort never used in training or model selection. Internal cross-validation results are reported as secondary and always labeled as optimistic.
+- **Cohort-held-out validation is the gold standard.** The primary claim of this work is cross-cohort generalization: models are tuned only on the discovery cohort(s) and evaluated once on a cohort never used in training or model selection. Internal cross-validation results are reported as secondary and always labeled as optimistic.
 - **Participant-level splitting.** All visits of one participant live in exactly one split. Splitting by visit would leak future information into "baseline" and is a disqualifying bug.
 - **Imputation decisions.** Missing baseline features: report the missingness pattern first; use multiple imputation by chained equations (m = 20) when data are plausibly missing-at-random; if any feature is >30% missing within a cohort, drop the feature rather than impute it. Imputation models are fit on training data only and applied to validation data unchanged.
 - **Pre-registration.** The decisions in this document (endpoints, configurations, PH fallback rule, simulation parameters, α levels) constitute the analysis plan and are committed before Tier 2 data access. Any deviation after seeing real data requires an issue documenting the reason and is labeled a *post-hoc* analysis.

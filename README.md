@@ -1,10 +1,10 @@
-# PD Progression Prediction and Stratification (Paper 2)
+# PD Progression Prediction and Stratification
 
-This repository plans and tracks subtype-aware longitudinal progression prediction and clinical-trial stratification for Parkinson's disease. It is **Paper 2** of the Parkinson's multimodal series and consumes the subtype assignments and harmonized longitudinal dataset produced by `pd-multimodal-subtype-discovery`.
+This repository plans and tracks subtype-aware longitudinal progression prediction and clinical-trial stratification for Parkinson's disease. It consumes the subtype assignments and harmonized longitudinal dataset produced by the companion repository `pd-multimodal-subtype-discovery`.
 
 ## Introduction
 
-Parkinson's disease progression is heterogeneous, and that heterogeneity directly affects prognosis and trial power. Paper 2 asks whether the multimodal subtypes from Paper 1 predict future motor and cognitive decline better than subtype-agnostic baselines, and whether subtype-aware enrollment could reduce required clinical-trial sample sizes. The work is currently at the planning stage and remains blocked on final Paper 1 subtype release plus AMP-PD Tier 2 data access.
+Parkinson's disease progression is heterogeneous, and that heterogeneity directly affects prognosis and trial power. This repository asks whether the multimodal subtypes from `pd-multimodal-subtype-discovery` predict future motor and cognitive decline better than subtype-agnostic baselines, and whether subtype-aware enrollment could reduce required clinical-trial sample sizes. The work is currently at the planning stage and remains blocked on the final subtype release from that repository plus AMP-PD Tier 2 data access.
 
 For the audience-facing scientific framing, see [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
 
@@ -16,7 +16,7 @@ The extended introduction gives an example-first walkthrough, prior-work gap, re
 
 The pre-registered analysis protocol is documented in [docs/METHODS.md](docs/METHODS.md). In brief:
 
-1. Assemble versioned longitudinal endpoints (MDS-UPDRS, MoCA, milestone events, and censoring indicators) and join Paper 1 subtype labels.
+1. Assemble versioned longitudinal endpoints (MDS-UPDRS, MoCA, milestone events, and censoring indicators) and join the subtype labels from `pd-multimodal-subtype-discovery`.
 2. Fit per-subtype mixed-effects trajectory models, with participant-level splitting and covariate-adjusted slope-difference tests.
 3. Benchmark subtype-agnostic, subtype-interaction, and fully per-subtype prediction models under nested cross-validation and a cohort-held-out design.
 4. Evaluate calibration as well as discrimination, then simulate all-comers, enriched, and subtype-stratified 18-month trial designs.
@@ -26,7 +26,7 @@ The pre-registered analysis protocol is documented in [docs/METHODS.md](docs/MET
 
 | Issue | Atomic work package | Planned output | Depends on |
 |---|---|---|---|
-| [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4) | Import subtypes and assemble longitudinal endpoints | Versioned endpoint table and `docs/DATA.md` | Paper 1 subtype release + AMP-PD Tier 2 access |
+| [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4) | Import subtypes and assemble longitudinal endpoints | Versioned endpoint table and `docs/DATA.md` | `pd-multimodal-subtype-discovery` subtype release + AMP-PD Tier 2 access |
 | [#1](https://github.com/hwilner/pd-progression-prediction-stratification/issues/1) | Trajectory-modeling umbrella | Per-subtype progression curves and inference | #4 |
 | [#7](https://github.com/hwilner/pd-progression-prediction-stratification/issues/7) | Trajectory plan/config | Reviewed trajectory-analysis config | #4 |
 | [#10](https://github.com/hwilner/pd-progression-prediction-stratification/issues/10) | Fit mixed-effects models | Per-subtype estimates with confidence intervals | #7 |
@@ -54,7 +54,7 @@ No real-data progression, prediction, or trial-simulation results have been prod
 
 | Result area | Current status | First unblocked path |
 |---|---|---|
-| Longitudinal endpoint inventory | Not run | #4 after Paper 1 subtype release and AMP-PD Tier 2 access |
+| Longitudinal endpoint inventory | Not run | #4 after the `pd-multimodal-subtype-discovery` subtype release and AMP-PD Tier 2 access |
 | Subtype-specific trajectories | Not run | #4 → #7 → #10 → #17 |
 | Progression prediction | Not run | #1 → #9 → #12 → #16 → #18 |
 | Trial-stratification simulation | Not run | #3 → #6 → #14 → #11 |
@@ -89,7 +89,7 @@ Continuous integration runs the first two on every push. When issue #12 lands th
 python -m pytest -q
 ```
 
-Until then, claims about model behavior should be treated as planned work. Real-data analyses are deferred because they need AMP-PD Tier 2 access, Paper 1 subtype artifacts, and the downstream compute environment.
+Until then, claims about model behavior should be treated as planned work. Real-data analyses are deferred because they need AMP-PD Tier 2 access, the companion subtype artifacts, and the downstream compute environment.
 
 ## Documentation
 

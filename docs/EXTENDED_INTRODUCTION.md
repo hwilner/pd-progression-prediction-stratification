@@ -1,10 +1,10 @@
 # Extended Introduction — PD Progression Prediction & Stratification
 
-> **Series note:** This is **Paper 2 of 3** in the Parkinson's disease (PD) multimodal subtyping series. **It builds on Paper 1** (`pd-multimodal-subtype-discovery`), which delivered a harmonized multi-cohort dataset, SuStaIn-style subtyping, consensus clustering, and cross-cohort subtype assignment. Paper 2 takes Paper 1's subtype labels and harmonized longitudinal data as its inputs. Paper 3 (`pd-blood-transcriptomic-proxy`) will build on both.
+> **Upstream note:** This repository builds on the companion repository `pd-multimodal-subtype-discovery`, which delivered a harmonized multi-cohort dataset, SuStaIn-style subtyping, consensus clustering, and cross-cohort subtype assignment. This repository takes those subtype labels and harmonized longitudinal data as its inputs; a blood-based molecular proxy for the subtypes is planned as later work.
 
 **Audience note:** This page assumes **zero background in medicine, biology, or statistics**. Every technical idea — slopes, mixed models, survival analysis, prediction metrics — is first worked out on a tiny made-up example you can check with pencil and paper, then given intuition, then named. For the scientific version, see [INTRODUCTION.md](INTRODUCTION.md); citations like [1] refer to that file's verified reference list.
 
-**Concept figure.** Paper 1's subtypes and harmonized longitudinal data feed two families of models — trajectory models (per-person slopes) and survival models (time to milestones) — compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and finally converted into a trial-enrichment simulation (Mermaid source and regeneration instructions: [figures/concept_figure.md](figures/concept_figure.md)):
+**Concept figure.** The upstream subtype assignments and harmonized longitudinal data feed two families of models — trajectory models (per-person slopes) and survival models (time to milestones) — compared subtype-aware against subtype-agnostic, validated on held-out cohorts, and finally converted into a trial-enrichment simulation (Mermaid source and regeneration instructions: [figures/concept_figure.md](figures/concept_figure.md)):
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ Imagine you are 62 years old and a neurologist has just told you that you have P
 
 Today, medicine cannot answer that question. PD is remarkably variable: two people diagnosed on the same day, with nearly identical symptoms, can follow wildly different courses. One may stay active and independent for fifteen years; the other may be falling, hallucinating, and losing memory within three. Existing clinical subtype schemes — groupings like "mild-motor predominant," "intermediate," and "diffuse malignant" — showed that these groups progress at very different average speeds [5,6], but no validated tool exists to predict *an individual's* trajectory at the moment of diagnosis [1].
 
-This paper attacks exactly that problem. Paper 1 of the series found that patients, when you look across many kinds of data at once — movement scores, memory tests, brain scans, spinal-fluid chemistry, genetics — sort into a small number of reproducible *subtypes*, like discovering that "PD" is really a few distinct diseases wearing one name. Paper 2 asks: **do those subtypes predict the future?** If subtype A consistently declines slowly and subtype C declines fast, then telling a new patient their subtype answers their question — and, as we will see, could rescue failing drug trials.
+This repository attacks exactly that problem. The companion repository `pd-multimodal-subtype-discovery` found that patients, when you look across many kinds of data at once — movement scores, memory tests, brain scans, spinal-fluid chemistry, genetics — sort into a small number of reproducible *subtypes*, like discovering that "PD" is really a few distinct diseases wearing one name. This repository asks: **do those subtypes predict the future?** If subtype A consistently declines slowly and subtype C declines fast, then telling a new patient their subtype answers their question — and, as we will see, could rescue failing drug trials.
 
 ## Trajectories and slopes: everyone has their own line
 
@@ -52,7 +52,7 @@ Throughout this page, a patient's **slope** means the *endpoint slope*: the chan
 
 Patient a climbs 2 points every year — a slope of **2.0 points/year**. Patient b climbs faster, about **4.3/year**. Patient c has a missing year 2 and wobbles — her line, fit by eye, rises about **0.7/year**. In this table the two conventions differ by less than 0.07 points a year, so nothing here turns on the choice; the least-squares column is shown because the mixed-effects model in the next section fits a least-squares-style line, and because it is the column a reader who fits a line by hand will compute. Plotting each person's "score vs. time" line and reading off its steepness gives their **slope**, the most natural summary of "how fast am I progressing."
 
-Now the complication that needs a real method: patient c has sparse, noisy data, so her personal line is shaky. Do we trust it fully? The **linear mixed-effects model** is the grown-up answer, and the idea is a compromise you already understand: imagine asking 100 people to draw their personal line. You could (a) force everyone to share one line (clearly wrong — people progress at different speeds) or (b) fit each line completely independently (fragile for people like c). Mixed-effects models do (c): **everyone gets their own line, but all lines are assumed to come from one family** — the model learns the family's average slope *and* how much individual slopes vary around it, and shaky personal lines get gently pulled toward the family average ("partial pooling": trust sparse data less, borrow strength from the crowd). The "random slopes and intercepts" in our methods are the per-person lines; the "fixed effects" are the family averages. This lets us ask the paper's first question: *do Paper 1's subtypes define different families of lines — different average slopes?*
+Now the complication that needs a real method: patient c has sparse, noisy data, so her personal line is shaky. Do we trust it fully? The **linear mixed-effects model** is the grown-up answer, and the idea is a compromise you already understand: imagine asking 100 people to draw their personal line. You could (a) force everyone to share one line (clearly wrong — people progress at different speeds) or (b) fit each line completely independently (fragile for people like c). Mixed-effects models do (c): **everyone gets their own line, but all lines are assumed to come from one family** — the model learns the family's average slope *and* how much individual slopes vary around it, and shaky personal lines get gently pulled toward the family average ("partial pooling": trust sparse data less, borrow strength from the crowd). The "random slopes and intercepts" in our methods are the per-person lines; the "fixed effects" are the family averages. This lets us ask the repository's first question: *do these subtypes define different families of lines — different average slopes?*
 
 **Notation, as shorthand for the above.** Patient *i*'s slope is written $`\beta_i = \beta + b_i`$: the family average $`\beta`$ plus a personal deviation $`b_i`$ drawn from a bell curve centered at zero. Nothing more than "own speed + family average."
 
@@ -63,7 +63,7 @@ flowchart LR
     end
     V4 --> S[Slope ≈ 5.3 points/year<br/>per-person line]
     S --> F[Family of lines:<br/>population mean slope<br/>+ individual deviations]
-    F --> Q{Do Paper 1 subtypes<br/>have different mean slopes?}
+    F --> Q{Do the subtypes<br/>have different mean slopes?}
 ```
 
 Here the four visits are 12, 17, 21 and 28, so the endpoint slope is (28 − 12) ÷ 3 = 5.3. The least-squares line through the same four visits has slope 5.2, very close to it. The mixed-effects model in the next section fits a line of that second kind, and is what you would actually use once the visits are noisy and a year is missing.
@@ -101,13 +101,13 @@ sequenceDiagram
 
 ## Prediction, honestly: does the subtype label add anything?
 
-The paper's second question is a bake-off. Train models to predict each patient's slope (or their milestone risk) from baseline data in three configurations:
+The second question is a bake-off. Train models to predict each patient's slope (or their milestone risk) from baseline data in three configurations:
 
 1. **Subtype-agnostic**: baseline clinical + imaging + CSF features only.
-2. **Subtype-aware (interaction)**: the same features *plus* the Paper 1 subtype label, allowing different feature effects per subtype.
+2. **Subtype-aware (interaction)**: the same features *plus* the subtype label, allowing different feature effects per subtype.
 3. **Per-subtype models**: a separate little model trained inside each subtype.
 
-The concrete comparison: on patients the training never saw, how far are predicted slopes from realized slopes? (A natural score is the typical size of the error — the same "gap measured in units of spread" logic as effect sizes elsewhere in the series.) If configuration 2 or 3 beats 1 on *held-out cohorts* — patients from a different study entirely — the subtypes carry real prognostic signal. If not, they were statistically convenient but clinically empty. Both gradient-boosted trees (a committee of simple decision rules that each correct the previous rule's mistakes) and regularized Cox models are tried, with all tuning done inside the training cohort only, so no choice ever peeks at the test patients.
+The concrete comparison: on patients the training never saw, how far are predicted slopes from realized slopes? (A natural score is the typical size of the error — the same "gap measured in units of spread" logic as standard effect sizes.) If configuration 2 or 3 beats 1 on *held-out cohorts* — patients from a different study entirely — the subtypes carry real prognostic signal. If not, they were statistically convenient but clinically empty. Both gradient-boosted trees (a committee of simple decision rules that each correct the previous rule's mistakes) and regularized Cox models are tried, with all tuning done inside the training cohort only, so no choice ever peeks at the test patients.
 
 ## Clinical-trial enrichment: the fertilizer-on-concrete problem
 
@@ -115,7 +115,7 @@ Here is why this matters beyond one patient's question. A disease-modifying drug
 
 Now imagine the trial enrolls a random mix of fast and slow progressors. The slow progressors barely change in 18 months — in them, drug and placebo look identical because there is nothing to slow down. Analogy: **you are testing a fertilizer, but your test field is half soil, half concrete.** Even a good fertilizer shows a weak average effect across the whole field, and you wrongly conclude it does not work. Many PD trials are suspected to have failed for exactly this reason: not because the drug failed, but because *enrollment* mixed concrete with soil [1].
 
-**Enrichment** is the fix: preferentially enroll participants predicted to progress fast (all soil, no concrete), so a true slowing effect becomes visible with far fewer participants. **Stratification** is the milder version: enroll everyone, but randomize and analyze within prognostic subgroups so fast and slow progressors are balanced between the drug and placebo arms. Paper 2 tests whether Paper 1's subtypes are good enough at predicting progression to serve as the soil detector — and quantifies the payoff with a simulation: using the observed subtype-specific progression rates and variances, how many fewer participants does an enriched trial need at the same statistical power?
+**Enrichment** is the fix: preferentially enroll participants predicted to progress fast (all soil, no concrete), so a true slowing effect becomes visible with far fewer participants. **Stratification** is the milder version: enroll everyone, but randomize and analyze within prognostic subgroups so fast and slow progressors are balanced between the drug and placebo arms. This repository tests whether the subtypes are good enough at predicting progression to serve as the soil detector — and quantifies the payoff with a simulation: using the observed subtype-specific progression rates and variances, how many fewer participants does an enriched trial need at the same statistical power?
 
 ```mermaid
 flowchart TB
@@ -127,21 +127,11 @@ flowchart TB
     F --> G[Quantify N reduction<br/>via simulation]
 ```
 
-## Series position
-
-```mermaid
-flowchart LR
-    P1[Paper 1<br/>pd-multimodal-subtype-discovery<br/>harmonization · SuStaIn-style subtyping<br/>consensus clustering · cross-cohort assignment] --> P2[Paper 2 — THIS REPO<br/>pd-progression-prediction-stratification<br/>subtype-specific trajectories<br/>survival models · trial enrichment]
-    P2 --> P3[Paper 3<br/>pd-blood-transcriptomic-proxy<br/>blood RNA-seq proxy for subtypes]
-    D[Semi-synthetic validation in Paper 1:<br/>2 subtypes recovered,<br/>transfer ARI 0.95 / 1.0] -.-> P1
-    R[Real AMP-PD data:<br/>awaiting Tier 2 DUA] -.-> P2
-```
-
 ## What success looks like
 
-Paper 2 succeeds if three things hold. First, the Paper 1 subtypes show **statistically distinct progression curves** — different families of lines — on MDS-UPDRS and MoCA, echoing the progression differences seen in simpler clinical subtype schemes [5,6]. Second, **subtype-aware prediction beats subtype-agnostic baselines** on cohorts the models never trained on. Third, the **enrichment simulation shows a concrete payoff**: a measurable reduction in required sample size at fixed power when trials enroll the fast-progressing subtype.
+This work succeeds if three things hold. First, the subtypes show **statistically distinct progression curves** — different families of lines — on MDS-UPDRS and MoCA, echoing the progression differences seen in simpler clinical subtype schemes [5,6]. Second, **subtype-aware prediction beats subtype-agnostic baselines** on cohorts the models never trained on. Third, the **enrichment simulation shows a concrete payoff**: a measurable reduction in required sample size at fixed power when trials enroll the fast-progressing subtype.
 
-Everything is currently validated only on semi-synthetic data from Paper 1's pipeline; the real AMP-PD analyses — spanning PPMI [3,4], PDBP, BioFIND, and LCC on the AMP-PD platform [8] — await Tier 2 data-use-agreement (DUA) approval. The code, the plans, and the decision rules in `docs/METHODS.md` are written now precisely so that no analytical choice can be retrofitted to the data once access arrives.
+Everything is currently validated only on semi-synthetic data from the companion subtyping pipeline; the real AMP-PD analyses — spanning PPMI [3,4], PDBP, BioFIND, and LCC on the AMP-PD platform [8] — await Tier 2 data-use-agreement (DUA) approval. The code, the plans, and the decision rules in `docs/METHODS.md` are written now precisely so that no analytical choice can be retrofitted to the data once access arrives.
 
 ## References
 

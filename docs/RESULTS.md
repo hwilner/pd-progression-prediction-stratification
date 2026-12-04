@@ -1,6 +1,6 @@
 # Results — PD Progression Prediction & Stratification
 
-> **Status (2026-11-07):** this is a **pre-registered results skeleton**, not a report of empirical findings. No real AMP-PD analysis has been run in this repository, and no `src/` or `tests/` tree is committed yet. Real-data work remains gated on Paper 1 subtype release and AMP-PD Tier 2 access (issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4)).
+> **Status (2026-11-07):** this is a **pre-registered results skeleton**, not a report of empirical findings. No real AMP-PD analysis has been run in this repository, and no `src/` or `tests/` tree is committed yet. Real-data work remains gated on the `pd-multimodal-subtype-discovery` subtype release and AMP-PD Tier 2 access (issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4)).
 >
 > **Reporting convention:** every planned empirical claim has a captioned paper-style table or figure below and is linked to the issue that authorizes it. `TBD` cells are intentional placeholders; they must be filled only from committed, reproducible artifacts after the authorizing issue closes.
 
@@ -13,7 +13,7 @@
 | BioFIND | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | LCC | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 
-*Table 1. Planned cohort-level inventory of longitudinal endpoints after joining Paper 1 subtype assignments. Authorized by issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4); values are `TBD` until the versioned endpoint table and `docs/DATA.md` are committed.*
+*Table 1. Planned cohort-level inventory of longitudinal endpoints after joining the subtype assignments from `pd-multimodal-subtype-discovery`. Authorized by issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4); values are `TBD` until the versioned endpoint table and `docs/DATA.md` are committed.*
 
 ## Subtype-specific progression trajectories
 
@@ -67,7 +67,7 @@
 | BioFIND | TBD | TBD | TBD | TBD | TBD | TBD |
 | LCC | TBD | TBD | TBD | TBD | TBD | TBD |
 
-*Table 6. Planned cohort-held-out transportability summary. The primary Paper 2 claim is cross-cohort generalization, so internal cross-validation will be labeled optimistic and never substituted for this table. Authorized by issues [#9](https://github.com/hwilner/pd-progression-prediction-stratification/issues/9), [#14](https://github.com/hwilner/pd-progression-prediction-stratification/issues/14), and [#16](https://github.com/hwilner/pd-progression-prediction-stratification/issues/16).*
+*Table 6. Planned cohort-held-out transportability summary. The primary claim of this work is cross-cohort generalization, so internal cross-validation will be labeled optimistic and never substituted for this table. Authorized by issues [#9](https://github.com/hwilner/pd-progression-prediction-stratification/issues/9), [#14](https://github.com/hwilner/pd-progression-prediction-stratification/issues/14), and [#16](https://github.com/hwilner/pd-progression-prediction-stratification/issues/16).*
 
 ## Planned figures
 
@@ -88,7 +88,7 @@
 | Atomic issue backlog | Pass | 19 open issues; umbrellas #1/#2/#3/#5 decomposed into issues #6–#19 with dependency notes. |
 | Google-style docstrings | Not applicable | No code is committed yet; first code acceptance check is issue [#12](https://github.com/hwilner/pd-progression-prediction-stratification/issues/12). |
 | Cheap test suite | Deferred (needs code) | `src/` and `tests/` are planned deliverables, not present in the current tree; the README no longer presents them as committed. |
-| Real-data analysis | Deferred (needs environment/data) | Blocked by Paper 1 subtype release and AMP-PD Tier 2 access via issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4). |
+| Real-data analysis | Deferred (needs environment/data) | Blocked by the `pd-multimodal-subtype-discovery` subtype release and AMP-PD Tier 2 access via issue [#4](https://github.com/hwilner/pd-progression-prediction-stratification/issues/4). |
 
 *Table 7. Repository-standard validation record for the 2026-11-07 maintenance run. This table records completed documentation work and explicitly marks unavailable code/data checks as deferred rather than implying they passed.*
 
@@ -120,7 +120,7 @@ The concept figure was additionally rendered and inspected visually; that inspec
 ### What this record does NOT establish
 
 - **No empirical result of any kind.** No AMP-PD data was accessed, no cohort was analysed, and no trajectory, prediction, calibration or trial-simulation number was produced.
-- **No scientific claim is verified.** The checks read this repository's own text. They cannot say whether the pre-registered protocol is the right one, whether the Paper 1 subtypes predict progression, or whether subtype-aware enrollment would reduce trial sample sizes.
+- **No scientific claim is verified.** The checks read this repository's own text. They cannot say whether the pre-registered protocol is the right one, whether the subtypes predict progression, or whether subtype-aware enrollment would reduce trial sample sizes.
 - **The issue-map check is a repository check, not a scientific one.** It confirms that the issue numbers the documents cite exist. It does not evaluate whether the work those issues describe has been done.
 - **The `code-claim` check is a ratchet, not a test of the analysis.** It fails only when `src/` or `tests/` appears while the documentation still describes the analysis code as uncommitted. It runs no model.
 - **Coverage was not measured.** The checks verify named claims; they are not a statement that every sentence in the documentation is correct.
